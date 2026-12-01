@@ -1,0 +1,7 @@
+node_modules/
+*.log
+
+# Env files hold passwords: never commit them. Only the template is tracked.
+.env
+.env.*
+!.env.example

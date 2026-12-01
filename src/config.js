@@ -1,0 +1,19 @@
+/** All environment-driven settings in one place. */
+const env = process.env;
+
+export const config = {
+  port: Number(env.PORT) || 4000,
+  isProd: env.NODE_ENV === "production",
+  corsOrigins: (env.CORS_ORIGINS || "http://localhost:3000")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  db: {
+    host: env.DB_HOST || "127.0.0.1",
+    port: Number(env.DB_PORT) || 3306,
+    user: env.DB_USER || "root",
+    password: env.DB_PASSWORD || "",
+    database: env.DB_NAME || "my-agency-backend",
+    poolSize: Number(env.DB_POOL_SIZE) || 10,
+  },
+};
