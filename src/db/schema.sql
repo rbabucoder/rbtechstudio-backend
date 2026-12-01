@@ -2,6 +2,8 @@
 --   hero    = quick form in the hero section
 --   contact = full form in the contact section
 --   popup   = modal form opened from the navbar / final CTA
+-- Runs automatically on server start (see src/db/migrate.js), so keep every
+-- statement safe to re-run.
 CREATE TABLE IF NOT EXISTS enquiries (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   source      ENUM('hero', 'contact', 'popup') NOT NULL,
@@ -21,7 +23,3 @@ CREATE TABLE IF NOT EXISTS enquiries (
   KEY idx_enquiries_status (status),
   KEY idx_enquiries_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Upgrade existing tables created before the popup form existed (safe to re-run).
-ALTER TABLE enquiries
-  MODIFY source ENUM('hero', 'contact', 'popup') NOT NULL;
