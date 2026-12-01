@@ -21,3 +21,10 @@ export const pool = mysql.createPool({
   charset: "utf8mb4",
   timezone: "Z",
 });
+
+// TIMESTAMP columns are converted to the *session* time zone. Pin every
+// connection to UTC so it matches `timezone: "Z"` above, whatever the MySQL
+// server's own zone is (XAMPP uses local time, which shifted dates by 5:30).
+pool.pool.on("connection", (connection) => {
+  connection.query("SET time_zone = '+00:00'");
+});

@@ -4,6 +4,8 @@ const env = process.env;
 export const config = {
   port: Number(env.PORT) || 4000,
   isProd: env.NODE_ENV === "production",
+  /** Password for the /admin dashboard API. Admin routes are disabled when empty. */
+  adminToken: env.ADMIN_TOKEN || "",
   corsOrigins: (env.CORS_ORIGINS || "http://localhost:3000")
     .split(",")
     .map((origin) => origin.trim())

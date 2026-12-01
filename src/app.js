@@ -3,6 +3,7 @@ import express from "express";
 import helmet from "helmet";
 import { config } from "./config.js";
 import { pool } from "./db/pool.js";
+import { adminRouter } from "./routes/admin.js";
 import { enquiriesRouter } from "./routes/enquiries.js";
 
 export const app = express();
@@ -15,7 +16,9 @@ app.use(helmet());
 app.use(
   cors({
     origin: config.corsOrigins,
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["Content-Disposition"],
     maxAge: 86_400, // browsers cache the preflight for a day
   }),
 );
@@ -31,6 +34,7 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/enquiries", enquiriesRouter);
+app.use("/api/admin", adminRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ ok: false, error: "Not found" });
