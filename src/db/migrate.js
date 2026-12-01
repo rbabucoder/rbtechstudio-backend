@@ -19,15 +19,15 @@ export async function migrate() {
   return statements.length;
 }
 
-// Run directly: `node src/db/migrate.js`
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    const count = await migrate();
-    console.log(`Migration complete (${count} statement(s)).`);
-  } catch (error) {
-    console.error("Migration failed:", error.message);
-    process.exitCode = 1;
-  } finally {
-    await pool.end();
-  }
+// Run directly: `node src/db/migrate.js`.
+// Promise chain instead of top-level await: server.js imports this file, and
+// Hostinger loads the server with require(), which rejects top-level await.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  migrate()
+    .then((count) => console.log(`Migration complete (${count} statement(s)).`))
+    .catch((error) => {
+      console.error("Migration failed:", error.message);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
 }

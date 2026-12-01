@@ -3,14 +3,17 @@ import { config } from "./config.js";
 import { migrate } from "./db/migrate.js";
 import { pool } from "./db/pool.js";
 
-// Make sure the tables exist. A database problem is logged but does not stop
-// the server, so /health can report it instead of the app crash-looping.
-try {
-  await migrate();
-  console.log("Database schema is up to date.");
-} catch (error) {
-  console.error("Database migration failed:", error.message);
-}
+/*
+ * No top-level `await` in this file or anything it imports: Hostinger's
+ * LiteSpeed runner loads the entry file with require(), which cannot load
+ * an ES module graph that uses top-level await.
+ */
+
+// Make sure the tables exist. Runs in the background: a database problem is
+// logged but never stops the server, so /health can report it instead.
+migrate()
+  .then(() => console.log("Database schema is up to date."))
+  .catch((error) => console.error("Database migration failed:", error.message));
 
 const server = app.listen(config.port, () => {
   console.log(`API listening on port ${config.port}`);
