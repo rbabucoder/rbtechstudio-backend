@@ -18,4 +18,13 @@ export const config = {
     database: env.DB_NAME || "my-agency-backend",
     poolSize: Number(env.DB_POOL_SIZE) || 10,
   },
+  /** Mailbox used to email new enquiries. Notifications are off when any value is empty. */
+  smtp: {
+    host: env.SMTP_HOST || "",
+    port: Number(env.SMTP_PORT) || 465,
+    user: env.SMTP_USER || "",
+    password: env.SMTP_PASSWORD || "",
+    /** Where notifications go (comma-separated). Defaults to the sending mailbox. */
+    notifyTo: env.NOTIFY_EMAIL || env.SMTP_USER || "",
+  },
 };

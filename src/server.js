@@ -2,6 +2,7 @@ import { app } from "./app.js";
 import { config } from "./config.js";
 import { migrate } from "./db/migrate.js";
 import { pool } from "./db/pool.js";
+import { verifyMail } from "./mail.js";
 
 /*
  * No top-level `await` in this file or anything it imports: Hostinger's
@@ -14,6 +15,8 @@ import { pool } from "./db/pool.js";
 migrate()
   .then(() => console.log("Database schema is up to date."))
   .catch((error) => console.error("Database migration failed:", error.message));
+
+verifyMail();
 
 const server = app.listen(config.port, () => {
   console.log(`API listening on port ${config.port}`);
