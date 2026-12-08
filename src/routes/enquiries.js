@@ -3,7 +3,7 @@ import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { pool } from "../db/pool.js";
 import { enquirySchema } from "../validation/enquiry.js";
-import { sendEnquiryNotification } from "../mail.js";
+import { sendEnquiryConfirmation, sendEnquiryNotification } from "../mail.js";
 
 export const enquiriesRouter = Router();
 
@@ -51,5 +51,7 @@ enquiriesRouter.post("/", submitLimiter, async (req, res) => {
   res.status(201).json({ ok: true, id: result.insertId });
 
   // After responding, so the visitor never waits on (or sees) the mail server.
-  sendEnquiryNotification({ ...data, id: result.insertId });
+  const enquiry = { ...data, id: result.insertId };
+  sendEnquiryNotification(enquiry);
+  sendEnquiryConfirmation(enquiry);
 });
