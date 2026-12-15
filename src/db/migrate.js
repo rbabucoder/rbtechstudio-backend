@@ -16,7 +16,35 @@ export async function migrate() {
     .filter(Boolean);
 
   for (const statement of statements) await pool.query(statement);
+  await addMissingColumns();
   return statements.length;
+}
+
+/**
+ * Columns added to a table after it was first created. CREATE TABLE IF NOT
+ * EXISTS skips tables that already exist, so these are added one by one.
+ * (Checked through information_schema: MySQL has no ADD COLUMN IF NOT EXISTS.)
+ */
+const ADDED_COLUMNS = [
+  ["posts", "cover_image_id", "INT UNSIGNED NULL AFTER accent"],
+  ["posts", "cover_alt", "VARCHAR(200) NOT NULL DEFAULT '' AFTER cover_image_id"],
+  ["posts", "seo_title", "VARCHAR(120) NOT NULL DEFAULT '' AFTER cover_alt"],
+  ["posts", "seo_description", "VARCHAR(200) NOT NULL DEFAULT '' AFTER seo_title"],
+  ["posts", "noindex", "TINYINT(1) NOT NULL DEFAULT 0 AFTER seo_description"],
+];
+
+async function addMissingColumns() {
+  const [rows] = await pool.query(
+    "SELECT TABLE_NAME AS t, COLUMN_NAME AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()",
+  );
+  const existing = new Set(rows.map(({ t, c }) => `${t}.${c}`));
+
+  // Names come from the list above, never from input.
+  for (const [table, column, definition] of ADDED_COLUMNS) {
+    if (!existing.has(`${table}.${column}`)) {
+      await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${definition}`);
+    }
+  }
 }
 
 // Run directly: `node src/db/migrate.js`.

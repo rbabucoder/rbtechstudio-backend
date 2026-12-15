@@ -1,0 +1,503 @@
+[
+  {
+    "slug": "website-cost-in-india",
+    "title": "How Much Does a Website Cost in India in 2026?",
+    "excerpt": "A plain-English breakdown of website prices in India: what you get at each budget, what drives the cost up, and the hidden costs to plan for.",
+    "category": "Guides",
+    "date": "2026-12-08",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "Pricing",
+      "Planning",
+      "Small business"
+    ],
+    "service": "web-development",
+    "accent": "purple",
+    "body": [
+      {
+        "type": "p",
+        "text": "\"How much will my website cost?\" is the first question almost every client asks us, and the honest answer is: it depends on what the website needs to do. A five-page site for a local clinic and an online store with 2,000 products are completely different jobs. This guide breaks down typical price ranges in India so you can budget with confidence before you talk to anyone."
+      },
+      {
+        "type": "h2",
+        "text": "Typical price ranges"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Simple business website (up to 5 pages): ₹10,000 – ₹25,000. Good for a new business that needs a credible presence, a contact form and a WhatsApp button.",
+          "Growth website (8–15 pages, custom design, blog): ₹25,000 – ₹60,000. The right fit for most established small and medium businesses.",
+          "E-commerce store: ₹30,000 – ₹2,00,000+. Depends on the number of products, payment and shipping rules, and how much custom functionality you need.",
+          "Custom web application or portal: ₹1,00,000 and up. Priced by features and user roles, usually delivered in milestones."
+        ]
+      },
+      {
+        "type": "tip",
+        "title": "Rule of thumb",
+        "text": "If two quotes for the \"same\" website differ by 5x, they are almost never quoting the same thing. Ask each agency to list exactly what is included: pages, design rounds, SEO setup, support period and who owns the code."
+      },
+      {
+        "type": "h2",
+        "text": "What actually drives the cost"
+      },
+      {
+        "type": "h3",
+        "text": "1. Custom design vs a template"
+      },
+      {
+        "type": "p",
+        "text": "A ready-made template is cheaper upfront but you look like hundreds of other businesses, and templates are often slow because they ship features you don't use. A custom design costs more because a designer works through your content, your customers and your brand before anything is built."
+      },
+      {
+        "type": "h3",
+        "text": "2. Number of unique page layouts"
+      },
+      {
+        "type": "p",
+        "text": "Ten pages that share one layout cost far less than ten pages that each need their own design. When you plan your sitemap, group pages that can share a structure, such as service pages or location pages."
+      },
+      {
+        "type": "h3",
+        "text": "3. Features and integrations"
+      },
+      {
+        "type": "p",
+        "text": "Booking systems, payment gateways, CRM connections, multi-language support and member logins all add development and testing time. List the features you truly need for launch and park the rest for phase two."
+      },
+      {
+        "type": "h3",
+        "text": "4. Content"
+      },
+      {
+        "type": "p",
+        "text": "Who writes the text and supplies the photos? Projects stall more often on missing content than on code. If the agency writes your copy or arranges photography, expect that to be priced separately."
+      },
+      {
+        "type": "h2",
+        "text": "Costs people forget to budget for"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Domain name: ₹800 – ₹1,500 per year for a .com or .in.",
+          "Hosting: ₹3,000 – ₹15,000 per year for a typical business site, more for busy stores.",
+          "Business email: free on some hosts, otherwise around ₹100 – ₹150 per user per month.",
+          "Paid plugins, themes or APIs (for example SMS or maps), billed yearly or by usage.",
+          "Maintenance: updates, backups and small changes after the free support period ends."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How to get an accurate quote"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Write down the goal of the website in one sentence (for example, \"get 20 enquiries a month from Noida\").",
+          "List the pages you think you need and two or three websites you like, and why.",
+          "Note any must-have features: payments, bookings, logins, languages.",
+          "Share your budget range. A good agency will tell you what is realistic for it instead of guessing."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "At RBTechstudio we send a fixed written quote after one short call, and that price doesn't change unless you add work. You can see our starting prices on the pricing page, or send us your list and we'll tell you honestly what it will take."
+      }
+    ],
+    "seoTitle": "Website Cost in India (2026): Real Price Ranges Explained",
+    "seoDescription": "How much does a website cost in India in 2026? Real price ranges for business sites, online stores and web apps, plus the yearly costs most quotes leave out."
+  },
+  {
+    "slug": "nextjs-vs-wordpress",
+    "title": "Next.js vs WordPress: Which Is Right for Your Business Website?",
+    "excerpt": "Both are excellent, for different jobs. Here's how we decide between Next.js and WordPress for client projects, with no technical jargon.",
+    "category": "Development",
+    "date": "2026-11-24",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "Next.js",
+      "WordPress",
+      "Technology"
+    ],
+    "service": "wordpress-development",
+    "accent": "orange",
+    "body": [
+      {
+        "type": "p",
+        "text": "We build websites with both Next.js and WordPress, so we have no reason to push one over the other. The right choice depends on who will update the site, how fast it needs to be, and what it has to connect to. Here is the decision process we use with clients."
+      },
+      {
+        "type": "h2",
+        "text": "WordPress in one paragraph"
+      },
+      {
+        "type": "p",
+        "text": "WordPress powers a huge share of the web. Its biggest strength is the editing experience: your team logs in, edits a page or writes a blog post, and hits publish. There is a massive ecosystem of plugins, and almost any developer can pick it up later. The trade-off is that it needs regular updates, and a site overloaded with plugins can become slow and fragile."
+      },
+      {
+        "type": "h2",
+        "text": "Next.js in one paragraph"
+      },
+      {
+        "type": "p",
+        "text": "Next.js is a modern framework for building fast websites and web apps with React. Pages can be pre-built so they load almost instantly, and it handles custom features, dashboards and integrations very well. The trade-off is that content editing needs either a developer or a separate content management system connected to it."
+      },
+      {
+        "type": "h2",
+        "text": "Choose WordPress when…"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Your team will publish blog posts, news or new pages every week.",
+          "You want to change most content yourself without calling a developer.",
+          "The site is mainly content: services, about, blog, contact.",
+          "You may switch agencies later and want a platform anyone can maintain."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Choose Next.js when…"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Speed is critical, for example for landing pages that run paid ads.",
+          "The website is closer to an application: logins, dashboards, calculators or live data.",
+          "You need to connect to other systems such as a CRM, ERP or custom API.",
+          "You want fewer moving parts to update and patch for security."
+        ]
+      },
+      {
+        "type": "tip",
+        "title": "There is a middle path",
+        "text": "A \"headless\" setup uses WordPress (or another CMS) only for editing content and Next.js for the public website. You get the familiar editor and the speed, at the cost of a slightly bigger build."
+      },
+      {
+        "type": "h2",
+        "text": "What about speed and SEO?"
+      },
+      {
+        "type": "p",
+        "text": "Both can rank very well. Google cares about useful content, a clear structure and a good experience on mobile, not which tool built the page. A carefully built WordPress site with a light custom theme will beat a badly built Next.js site every time. Next.js simply makes top-level speed easier to achieve and keep."
+      },
+      {
+        "type": "h2",
+        "text": "Our recommendation"
+      },
+      {
+        "type": "p",
+        "text": "For most small business and content-led sites, a custom, lightweight WordPress theme is the practical choice. For product companies, startups, ad-driven landing pages and anything with custom features, we usually recommend Next.js. Whichever we suggest, we explain why in the proposal, and you own the code either way."
+      }
+    ],
+    "seoTitle": "Next.js vs WordPress: Which Is Better for Your Business?",
+    "seoDescription": "Next.js or WordPress for your business website? We compare speed, cost, editing, SEO and security, and explain which one fits which kind of business best."
+  },
+  {
+    "slug": "website-speed-fixes",
+    "title": "Why Your Website Is Slow (and 9 Fixes That Actually Work)",
+    "excerpt": "Slow pages lose visitors and rankings. These are the nine fixes we apply first when a client's site feels sluggish on mobile.",
+    "category": "Development",
+    "date": "2026-11-10",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "Performance",
+      "Core Web Vitals",
+      "Mobile"
+    ],
+    "service": "seo-optimization",
+    "accent": "yellow",
+    "body": [
+      {
+        "type": "p",
+        "text": "Most of your visitors arrive on a phone, often on mobile data. If the page takes more than a few seconds to show something useful, many of them leave before they read a word. Speed also feeds into Google's Core Web Vitals, which affect how your pages rank. The good news: most slow sites are slow for the same handful of reasons."
+      },
+      {
+        "type": "h2",
+        "text": "First, measure"
+      },
+      {
+        "type": "p",
+        "text": "Run your homepage and one important inner page through Google PageSpeed Insights. Look at the mobile score and three numbers: Largest Contentful Paint (how quickly the main content appears), Interaction to Next Paint (how quickly the page reacts to taps) and Cumulative Layout Shift (how much things jump around while loading)."
+      },
+      {
+        "type": "h2",
+        "text": "The nine fixes"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Compress and resize images. A 4000-pixel photo shown at 600 pixels wide is wasted data. Serve WebP or AVIF at the size it is displayed.",
+          "Lazy-load images below the fold so the browser only downloads them when the visitor scrolls near them.",
+          "Give images and embeds fixed dimensions so the layout doesn't jump while they load.",
+          "Remove plugins and scripts you don't use. Every chat widget, slider and tracking tag adds weight.",
+          "Load third-party scripts after the page is interactive, not before.",
+          "Use a good host and a CDN. Cheap shared hosting is often the single biggest bottleneck.",
+          "Turn on caching so repeat visits and popular pages are served instantly.",
+          "Limit custom fonts to two families and only the weights you use, and preload the main one.",
+          "Replace autoplaying background videos and heavy sliders with a single well-chosen image."
+        ]
+      },
+      {
+        "type": "tip",
+        "title": "Quick win",
+        "text": "On most small business sites, fixing images alone (fixes 1 to 3) moves the mobile score more than everything else combined. Start there."
+      },
+      {
+        "type": "h2",
+        "text": "When fixes aren't enough"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes a site is built on a heavy page builder or theme that can't be slimmed down further. In that case a rebuild on a lean theme or a framework like Next.js can be cheaper in the long run than chasing small gains. We'll tell you honestly which situation you're in after a speed audit."
+      }
+    ],
+    "seoTitle": "Why Is My Website Slow? 9 Speed Fixes That Actually Work",
+    "seoDescription": "A slow website loses customers and Google rankings. Here are 9 practical fixes for images, hosting, scripts and fonts that make your website load much faster."
+  },
+  {
+    "slug": "local-seo-small-business",
+    "title": "Local SEO for Small Businesses: A Practical Starter Guide",
+    "excerpt": "How to show up when people nearby search for what you do, from your Google Business Profile to location pages and reviews.",
+    "category": "SEO",
+    "date": "2026-10-27",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "Local SEO",
+      "Google Business Profile",
+      "Reviews"
+    ],
+    "service": "seo-optimization",
+    "accent": "purple",
+    "body": [
+      {
+        "type": "p",
+        "text": "When someone searches \"dentist near me\" or \"interior designer in Gurugram\", Google shows a map with three businesses before any regular results. Getting into that map pack can bring a steady flow of calls without paying for ads. Here is where to start."
+      },
+      {
+        "type": "h2",
+        "text": "1. Claim and complete your Google Business Profile"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Choose the most accurate primary category, then add secondary ones.",
+          "Use your real business name, with no extra keywords stuffed in.",
+          "Add opening hours, phone number, website link and service areas.",
+          "Upload real photos of your premises, team and work, and add new ones regularly.",
+          "Post updates or offers occasionally so the profile stays active."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "2. Keep your name, address and phone consistent"
+      },
+      {
+        "type": "p",
+        "text": "Your business name, address and phone number should be written exactly the same way on your website, Google profile, social pages and directories such as Justdial or IndiaMART. Inconsistent details confuse search engines and customers."
+      },
+      {
+        "type": "h2",
+        "text": "3. Build pages for each service and area"
+      },
+      {
+        "type": "p",
+        "text": "One \"Services\" page listing everything is hard to rank. A dedicated page for each main service, and for each city or area you genuinely serve, gives Google a clear match for each search. Make each page useful: what you offer there, prices or ranges, photos of local work and answers to common questions. Don't copy the same text with only the city name changed."
+      },
+      {
+        "type": "h2",
+        "text": "4. Ask for reviews, every time"
+      },
+      {
+        "type": "p",
+        "text": "Reviews are one of the strongest local ranking signals and they convince the people who find you. Send a short message with your direct review link after every completed job. Reply to every review, including the negative ones, politely and briefly."
+      },
+      {
+        "type": "tip",
+        "title": "Make it easy",
+        "text": "Create a short link or QR code to your review page and put it on invoices, WhatsApp follow-ups and your counter. Most happy customers will leave a review if it takes less than a minute."
+      },
+      {
+        "type": "h2",
+        "text": "5. Get the technical basics right"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Add LocalBusiness schema markup with your address, hours and phone.",
+          "Make sure the site is fast and easy to use on a phone.",
+          "Put a tap-to-call button and a map on your contact page.",
+          "Connect Google Search Console to see which searches you appear for."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Local SEO is not a one-time task, but the basics above cover most of the results. Do them well and keep collecting reviews, and you'll usually see more calls within a few months."
+      }
+    ],
+    "seoTitle": "Local SEO for Small Businesses: A Practical Starter Guide",
+    "seoDescription": "Show up when nearby customers search on Google. A practical local SEO guide for small businesses: Google Business Profile, reviews, local pages and citations."
+  },
+  {
+    "slug": "ecommerce-checkout-mistakes",
+    "title": "7 Checkout Mistakes That Cost Indian Online Stores Sales",
+    "excerpt": "Most abandoned carts come down to a few fixable problems. Here are the seven we see most often in Indian e-commerce stores.",
+    "category": "E-commerce",
+    "date": "2026-10-14",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "Checkout",
+      "Conversion",
+      "Payments"
+    ],
+    "service": "ecommerce",
+    "accent": "orange",
+    "body": [
+      {
+        "type": "p",
+        "text": "Getting a shopper to add something to the cart is hard work. Losing them at checkout is painful, and it usually happens for avoidable reasons. These are the seven mistakes we fix most often when we audit online stores."
+      },
+      {
+        "type": "h2",
+        "text": "1. Forcing account creation"
+      },
+      {
+        "type": "p",
+        "text": "Asking first-time buyers to create an account and verify their email before paying is one of the biggest causes of drop-off. Offer guest checkout, and let people create an account after the order with one tap."
+      },
+      {
+        "type": "h2",
+        "text": "2. Surprise costs at the last step"
+      },
+      {
+        "type": "p",
+        "text": "Shipping charges, COD fees or taxes that only appear on the final screen feel like a trick. Show delivery costs, or a free-shipping threshold, on the product page and in the cart."
+      },
+      {
+        "type": "h2",
+        "text": "3. Missing the payment methods people use"
+      },
+      {
+        "type": "p",
+        "text": "In India that means UPI first, then cards, net banking and wallets, and often cash on delivery. A gateway such as Razorpay covers most of these in one integration. International stores should add Stripe or PayPal."
+      },
+      {
+        "type": "h2",
+        "text": "4. Long forms"
+      },
+      {
+        "type": "p",
+        "text": "Every extra field costs conversions. Auto-fill city and state from the PIN code, use the right keyboard for phone and PIN fields on mobile, and remove anything you don't need to deliver the order."
+      },
+      {
+        "type": "h2",
+        "text": "5. No delivery estimate"
+      },
+      {
+        "type": "p",
+        "text": "\"Delivery in 3–5 days to 110001\" is far more reassuring than nothing. Let shoppers check delivery to their PIN code before they reach checkout."
+      },
+      {
+        "type": "h2",
+        "text": "6. Weak trust signals"
+      },
+      {
+        "type": "p",
+        "text": "Show clear return and refund policies, contact details, secure payment badges and real reviews near the buy button. Many shoppers try a store once on trust; give them reasons to."
+      },
+      {
+        "type": "h2",
+        "text": "7. A slow, clunky mobile checkout"
+      },
+      {
+        "type": "p",
+        "text": "Most orders are placed on phones. Test your checkout on a mid-range Android phone on mobile data. If it feels slow or fiddly to you, it does to your customers too."
+      },
+      {
+        "type": "tip",
+        "title": "Recover what you lose",
+        "text": "Even a great checkout loses some shoppers. Abandoned-cart reminders by email or WhatsApp, sent within a few hours, win back a meaningful share of them."
+      }
+    ],
+    "seoTitle": "7 Checkout Mistakes That Cost Indian Online Stores Sales",
+    "seoDescription": "Most shoppers who add to cart never pay. These 7 common checkout mistakes cost Indian online stores sales every day, and each one is simple to fix this week."
+  },
+  {
+    "slug": "ai-chatbot-for-business",
+    "title": "Does Your Business Need an AI Chatbot? An Honest Guide",
+    "excerpt": "AI chatbots can save hours and capture leads around the clock, but they aren't right for everyone. Here's how to tell, and how to do it well.",
+    "category": "AI & Automation",
+    "date": "2026-09-30",
+    "author": "RBTechstudio Team",
+    "tags": [
+      "AI",
+      "Chatbots",
+      "Automation"
+    ],
+    "service": "ai-chatbot-development",
+    "accent": "yellow",
+    "body": [
+      {
+        "type": "p",
+        "text": "Modern AI chatbots are a big step up from the old button-menu bots. Trained on your own content, they can answer questions in plain language, in English or Hindi, at 2 a.m. But a chatbot is a tool, not a strategy. Here's how to decide whether you need one."
+      },
+      {
+        "type": "h2",
+        "text": "Signs a chatbot will pay off"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Your team answers the same 20 questions every day: timings, prices, delivery, eligibility.",
+          "Enquiries arrive outside working hours and go cold by morning.",
+          "You run ads and want to qualify leads before a salesperson calls.",
+          "You get high volumes of WhatsApp messages that need a first response."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Signs it won't (yet)"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You get a handful of enquiries a week and reply quickly anyway.",
+          "Your answers depend heavily on case-by-case judgement.",
+          "Your website doesn't yet explain your services clearly. Fix that first: the chatbot learns from it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What a good chatbot does"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Answers only from your approved content, and says \"I don't know\" instead of guessing.",
+          "Collects name, phone and need, then hands the conversation to a human at the right moment.",
+          "Matches your tone: friendly for a café, precise for a law firm.",
+          "Keeps logs so you can review conversations and improve answers."
+        ]
+      },
+      {
+        "type": "tip",
+        "title": "Start small",
+        "text": "Launch with one job, such as answering FAQs and capturing leads on your website, and measure it for a month. Add WhatsApp, bookings or automations once the first job works well."
+      },
+      {
+        "type": "h2",
+        "text": "What it costs to run"
+      },
+      {
+        "type": "p",
+        "text": "Beyond the one-time setup, you pay for AI usage based on the number of conversations. For most small and medium businesses that is a modest monthly amount, often less than the cost of a few hours of staff time. We estimate it for your expected volume before you commit."
+      },
+      {
+        "type": "p",
+        "text": "If you're unsure whether a chatbot is worth it for you, tell us what your team spends time on. Sometimes the best answer is a simple automation, or a clearer FAQ page, and we'll say so."
+      }
+    ],
+    "seoTitle": "Does Your Business Need an AI Chatbot? An Honest Guide",
+    "seoDescription": "What an AI chatbot can and can't do for your business, what it costs, and how to tell if it's worth it, with real examples from websites and WhatsApp support."
+  }
+]

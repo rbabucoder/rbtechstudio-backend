@@ -1,11 +1,12 @@
 import { Router } from "express";
 import { z } from "zod";
 import { pool } from "../db/pool.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+import { authenticate, requireRole } from "../middleware/auth.js";
 import { budgetOptions, countryOptions, serviceOptions } from "../validation/enquiry.js";
 
 export const adminRouter = Router();
-adminRouter.use(requireAdmin);
+// Enquiries hold customers' contact details: admins only.
+adminRouter.use(authenticate, requireRole("admin"));
 
 const SOURCES = ["hero", "contact", "popup"];
 const STATUSES = ["new", "contacted", "closed"];

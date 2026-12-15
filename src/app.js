@@ -4,7 +4,11 @@ import helmet from "helmet";
 import { config } from "./config.js";
 import { pool } from "./db/pool.js";
 import { adminRouter } from "./routes/admin.js";
+import { authRouter } from "./routes/auth.js";
 import { enquiriesRouter } from "./routes/enquiries.js";
+import { adminMediaRouter, publicMediaRouter } from "./routes/media.js";
+import { adminPostsRouter, publicPostsRouter } from "./routes/posts.js";
+import { usersRouter } from "./routes/users.js";
 
 export const app = express();
 
@@ -16,13 +20,14 @@ app.use(helmet());
 app.use(
   cors({
     origin: config.corsOrigins,
-    methods: ["GET", "POST", "PATCH", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Image-Width", "X-Image-Height"],
     exposedHeaders: ["Content-Disposition"],
     maxAge: 86_400, // browsers cache the preflight for a day
   }),
 );
-app.use(express.json({ limit: "16kb" }));
+// Blog articles are the largest bodies (a long post is around 30 KB of JSON).
+app.use(express.json({ limit: "512kb" }));
 
 app.get("/health", async (_req, res) => {
   try {
@@ -34,6 +39,12 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/enquiries", enquiriesRouter);
+app.use("/api/auth", authRouter);
+app.use("/api/posts", publicPostsRouter);
+app.use("/api/admin/posts", adminPostsRouter);
+app.use("/api/media", publicMediaRouter);
+app.use("/api/admin/media", adminMediaRouter);
+app.use("/api/admin/users", usersRouter);
 app.use("/api/admin", adminRouter);
 
 app.use((_req, res) => {
@@ -47,6 +58,10 @@ app.use((err, _req, res, _next) => {
   }
   if (err.type === "entity.too.large") {
     return res.status(413).json({ ok: false, error: "Request body too large" });
+  }
+  // MySQL's max_allowed_packet is smaller than the upload.
+  if (err.code === "ER_NET_PACKET_TOO_LARGE") {
+    return res.status(413).json({ ok: false, error: "This image is too large for the database. Try a smaller one." });
   }
   console.error(err);
   res.status(500).json({ ok: false, error: "Something went wrong. Please try again." });

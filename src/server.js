@@ -2,6 +2,7 @@ import { app } from "./app.js";
 import { config } from "./config.js";
 import { migrate } from "./db/migrate.js";
 import { pool } from "./db/pool.js";
+import { seed } from "./db/seed.js";
 import { verifyMail } from "./mail.js";
 
 /*
@@ -10,11 +11,13 @@ import { verifyMail } from "./mail.js";
  * an ES module graph that uses top-level await.
  */
 
-// Make sure the tables exist. Runs in the background: a database problem is
-// logged but never stops the server, so /health can report it instead.
+// Make sure the tables exist, then add the first admin and the starter blog
+// posts. Runs in the background: a database problem is logged but never
+// stops the server, so /health can report it instead.
 migrate()
   .then(() => console.log("Database schema is up to date."))
-  .catch((error) => console.error("Database migration failed:", error.message));
+  .then(seed)
+  .catch((error) => console.error("Database setup failed:", error.message));
 
 verifyMail();
 
