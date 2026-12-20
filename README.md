@@ -57,7 +57,18 @@ changes within an hour.
   folder on every deploy. The dashboard shrinks them in the browser first (max 1600 px wide,
   JPEG, under 900 KB); the API accepts JPEG, PNG or WebP up to 1 MB and checks the file bytes.
 - `/api/media/:id` is cached for a year (an image never changes; replacing a cover makes a new id).
-- Images no post uses and older than a day are deleted when the server starts.
+- Images no post or page uses and older than a day are deleted when the server starts.
+
+## Page SEO
+
+- The dashboard's **Page SEO** tab edits the search and sharing settings of the website's fixed
+  pages (home, services, pricing…): SEO title, meta description, focus keyword, other keywords,
+  social title / description / image, canonical URL, `noindex`, `nofollow`, and an FAQ list
+  (replaces the page's built-in questions in its FAQ section and FAQPage data; `faq` holds JSON text).
+- One row per page path in `page_seo`. A page without a row, or an empty field, uses the copy in
+  the website's `data/seo.ts`; "Reset to built-in text" deletes the row.
+- The website reads every row at once from `GET /api/page-seo` (cached, refreshed after each save
+  like the blog). `noindex` pages and pages with a canonical URL are left out of the sitemap.
 
 Adding a column to a table that already exists: put it in `schema.sql` **and** in
 `ADDED_COLUMNS` in `src/db/migrate.js` (CREATE TABLE IF NOT EXISTS skips existing tables).
@@ -71,6 +82,7 @@ Adding a column to a table that already exists: put it in `schema.sql` **and** i
 | GET    | `/api/posts`                 | public         | Published posts, newest first |
 | GET    | `/api/posts/:slug`           | public         | One published post |
 | GET    | `/api/media/:id`             | public         | An uploaded image |
+| GET    | `/api/page-seo`              | public         | Saved SEO settings of every page |
 | POST   | `/api/auth/login`            | public         | `{ email, password }` → `{ token, user }` |
 | POST   | `/api/auth/logout`           | logged in      | End this session |
 | GET    | `/api/auth/me`               | logged in      | Current user |
@@ -81,6 +93,9 @@ Adding a column to a table that already exists: put it in `schema.sql` **and** i
 | POST   | `/api/admin/posts`           | admin, editor  | Create a post |
 | PUT    | `/api/admin/posts/:id`       | admin, editor  | Replace a post |
 | DELETE | `/api/admin/posts/:id`       | admin, editor  | Delete a post |
+| GET    | `/api/admin/page-seo`        | admin, editor  | Saved page SEO settings, with who saved them |
+| PUT    | `/api/admin/page-seo`        | admin, editor  | Save one page's settings (`path` in the body) |
+| DELETE | `/api/admin/page-seo?path=`  | admin, editor  | Back to the page's built-in text |
 | POST   | `/api/admin/media`           | admin, editor  | Upload an image: raw bytes, `Content-Type`, `X-Image-Width` / `X-Image-Height` → `{ image }` |
 | GET    | `/api/admin/users`           | admin          | Dashboard users |
 | POST   | `/api/admin/users`           | admin          | `{ name, email, password, role }` |
@@ -126,5 +141,6 @@ src/
 ├── routes/users.js         /api/admin/users
 ├── routes/posts.js         /api/posts and /api/admin/posts
 ├── routes/media.js         /api/media and /api/admin/media (image upload)
-└── validation/             Zod rules (enquiry, user, post; keep option lists in sync with the frontend)
+├── routes/page-seo.js      /api/page-seo and /api/admin/page-seo
+└── validation/             Zod rules (enquiry, user, post, page SEO; keep option lists in sync with the frontend)
 ```

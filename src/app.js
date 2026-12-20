@@ -7,6 +7,7 @@ import { adminRouter } from "./routes/admin.js";
 import { authRouter } from "./routes/auth.js";
 import { enquiriesRouter } from "./routes/enquiries.js";
 import { adminMediaRouter, publicMediaRouter } from "./routes/media.js";
+import { adminPageSeoRouter, publicPageSeoRouter } from "./routes/page-seo.js";
 import { adminPostsRouter, publicPostsRouter } from "./routes/posts.js";
 import { usersRouter } from "./routes/users.js";
 
@@ -42,6 +43,8 @@ app.use("/api/enquiries", enquiriesRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/posts", publicPostsRouter);
 app.use("/api/admin/posts", adminPostsRouter);
+app.use("/api/page-seo", publicPageSeoRouter);
+app.use("/api/admin/page-seo", adminPageSeoRouter);
 app.use("/api/media", publicMediaRouter);
 app.use("/api/admin/media", adminMediaRouter);
 app.use("/api/admin/users", usersRouter);

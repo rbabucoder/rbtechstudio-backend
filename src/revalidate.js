@@ -1,9 +1,9 @@
 import { config } from "./config.js";
 
 /**
- * Tells the Next.js website that blog posts changed, so /blog, the posts,
- * the home page preview and the sitemap show the new content on the next
- * visit instead of after their hourly refresh.
+ * Tells the Next.js website that blog posts or page SEO settings changed, so
+ * the pages, the sitemap and their search tags show the new content on the
+ * next visit instead of after their hourly refresh.
  *
  * Fire-and-forget: a failure is logged but never fails the dashboard save
  * (the website still refreshes on its own within the hour).

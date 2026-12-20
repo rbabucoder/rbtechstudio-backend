@@ -38,6 +38,7 @@ const ADDED_COLUMNS = [
   ["posts", "og_description", "VARCHAR(200) NOT NULL DEFAULT '' AFTER og_title"],
   ["posts", "canonical_url", "VARCHAR(300) NOT NULL DEFAULT '' AFTER og_description"],
   ["posts", "faq", "MEDIUMTEXT NULL AFTER canonical_url"],
+  ["page_seo", "faq", "MEDIUMTEXT NULL AFTER nofollow"],
 ];
 
 async function addMissingColumns() {

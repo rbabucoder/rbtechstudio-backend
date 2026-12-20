@@ -117,3 +117,27 @@ CREATE TABLE IF NOT EXISTS app_flags (
   created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Search and sharing settings for the website's fixed pages (home, services,
+-- pricing…), set in the dashboard's "Page SEO" tab. One row per page path;
+-- a page without a row (or an empty field) uses the copy in the website's
+-- data/seo.ts. Blog posts keep their own settings on `posts`.
+CREATE TABLE IF NOT EXISTS page_seo (
+  path             VARCHAR(200)  NOT NULL,
+  seo_title        VARCHAR(120)  NOT NULL DEFAULT '',
+  seo_description  VARCHAR(200)  NOT NULL DEFAULT '',
+  focus_keyword    VARCHAR(100)  NOT NULL DEFAULT '',
+  seo_keywords     TEXT          NULL,
+  og_title         VARCHAR(120)  NOT NULL DEFAULT '',
+  og_description   VARCHAR(200)  NOT NULL DEFAULT '',
+  og_image_id      INT UNSIGNED  NULL,
+  og_image_alt     VARCHAR(200)  NOT NULL DEFAULT '',
+  canonical_url    VARCHAR(300)  NOT NULL DEFAULT '',
+  noindex          TINYINT(1)    NOT NULL DEFAULT 0,
+  nofollow         TINYINT(1)    NOT NULL DEFAULT 0,
+  faq              MEDIUMTEXT    NULL,
+  updated_by       INT UNSIGNED  NULL,
+  updated_at       TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (path),
+  CONSTRAINT fk_page_seo_updated_by FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

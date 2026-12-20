@@ -82,7 +82,7 @@ adminMediaRouter.post(
 );
 
 /**
- * Deletes images that no post uses: replaced covers and uploads from posts
+ * Deletes images that no post or page uses: replaced covers and uploads from posts
  * that were never saved. Runs only when the server starts (not on every
  * save), so a cached page that still shows a just-replaced cover keeps
  * working; the one-day age keeps uploads for a post still being written.
@@ -91,6 +91,7 @@ export async function deleteUnusedMedia() {
   await pool.query(
     `DELETE FROM media
       WHERE created_at < NOW() - INTERVAL 1 DAY
-        AND id NOT IN (SELECT cover_image_id FROM posts WHERE cover_image_id IS NOT NULL)`,
+        AND id NOT IN (SELECT cover_image_id FROM posts WHERE cover_image_id IS NOT NULL)
+        AND id NOT IN (SELECT og_image_id FROM page_seo WHERE og_image_id IS NOT NULL)`,
   );
 }
