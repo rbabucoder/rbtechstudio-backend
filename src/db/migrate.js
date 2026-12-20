@@ -31,6 +31,13 @@ const ADDED_COLUMNS = [
   ["posts", "seo_title", "VARCHAR(120) NOT NULL DEFAULT '' AFTER cover_alt"],
   ["posts", "seo_description", "VARCHAR(200) NOT NULL DEFAULT '' AFTER seo_title"],
   ["posts", "noindex", "TINYINT(1) NOT NULL DEFAULT 0 AFTER seo_description"],
+  ["posts", "nofollow", "TINYINT(1) NOT NULL DEFAULT 0 AFTER noindex"],
+  ["posts", "focus_keyword", "VARCHAR(100) NOT NULL DEFAULT '' AFTER nofollow"],
+  ["posts", "seo_keywords", "TEXT NULL AFTER focus_keyword"],
+  ["posts", "og_title", "VARCHAR(120) NOT NULL DEFAULT '' AFTER seo_keywords"],
+  ["posts", "og_description", "VARCHAR(200) NOT NULL DEFAULT '' AFTER og_title"],
+  ["posts", "canonical_url", "VARCHAR(300) NOT NULL DEFAULT '' AFTER og_description"],
+  ["posts", "faq", "MEDIUMTEXT NULL AFTER canonical_url"],
 ];
 
 async function addMissingColumns() {

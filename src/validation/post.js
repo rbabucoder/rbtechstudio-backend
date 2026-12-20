@@ -65,4 +65,32 @@ export const postSchema = z.object({
   seoDescription: z.string().trim().max(200, "Keep the search description under 200 characters").default(""),
   /** Hide this post from search engines (noindex, left out of the sitemap). */
   noindex: z.boolean().default(false),
+  /** Ask search engines not to follow the links in this post. */
+  nofollow: z.boolean().default(false),
+
+  /** The main search phrase this post should rank for (checked in the dashboard). */
+  focusKeyword: z.string().trim().max(100, "Keep the focus keyword under 100 characters").default(""),
+  /** Other phrases people search for; sent as meta keywords and in the article data. */
+  keywords: z
+    .array(z.string().trim().min(1).max(60, "Keep each keyword under 60 characters"))
+    .max(15, "Up to 15 keywords")
+    .default([]),
+
+  /* Social sharing (WhatsApp, LinkedIn, Facebook, X). Empty = use the search title / description. */
+  ogTitle: z.string().trim().max(120, "Keep the social title under 120 characters").default(""),
+  ogDescription: z.string().trim().max(200, "Keep the social description under 200 characters").default(""),
+
+  /** Original address when the article was first published elsewhere; empty = this post. */
+  canonicalUrl: z
+    .string()
+    .trim()
+    .max(300, "Keep the address under 300 characters")
+    .refine((v) => v === "" || /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(v), "Use a full address starting with https://")
+    .default(""),
+
+  /** Questions and answers shown at the end of the post and sent to Google as FAQ data. */
+  faq: z
+    .array(z.object({ question: text(200), answer: text(1500) }))
+    .max(20, "Up to 20 questions")
+    .default([]),
 });

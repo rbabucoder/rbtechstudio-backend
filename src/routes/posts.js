@@ -12,12 +12,16 @@ const SELECT_POST = `
   SELECT p.id, p.slug, p.title, p.excerpt, p.category, p.tags, p.service, p.accent, p.author, p.body, p.status,
          DATE_FORMAT(p.published_on, '%Y-%m-%d') AS date, p.created_at, p.updated_at,
          p.cover_image_id, p.cover_alt, m.width AS cover_width, m.height AS cover_height,
-         p.seo_title, p.seo_description, p.noindex
+         p.seo_title, p.seo_description, p.noindex, p.nofollow, p.focus_keyword, p.seo_keywords,
+         p.og_title, p.og_description, p.canonical_url, p.faq
     FROM posts p
     LEFT JOIN media m ON m.id = p.cover_image_id`;
 
-/** Database row → API shape (tags/body are stored as JSON text). */
-const toPost = ({ cover_image_id, cover_alt, cover_width, cover_height, seo_title, seo_description, noindex, ...row }) => ({
+/** Database row → API shape (tags/body/keywords/faq are stored as JSON text). */
+const toPost = ({
+  cover_image_id, cover_alt, cover_width, cover_height, seo_title, seo_description, noindex, nofollow,
+  focus_keyword, seo_keywords, og_title, og_description, canonical_url, faq, ...row
+}) => ({
   ...row,
   tags: JSON.parse(row.tags),
   ...(row.body !== undefined ? { body: JSON.parse(row.body) } : {}),
@@ -30,6 +34,13 @@ const toPost = ({ cover_image_id, cover_alt, cover_width, cover_height, seo_titl
   seoTitle: seo_title,
   seoDescription: seo_description,
   noindex: Boolean(noindex),
+  nofollow: Boolean(nofollow),
+  focusKeyword: focus_keyword,
+  keywords: seo_keywords ? JSON.parse(seo_keywords) : [],
+  ogTitle: og_title,
+  ogDescription: og_description,
+  canonicalUrl: canonical_url,
+  faq: faq ? JSON.parse(faq) : [],
 });
 
 /* ------------------------------------------------------------------ */
@@ -107,7 +118,7 @@ adminPostsRouter.get("/", async (req, res) => {
   if (status) clauses.push("p.status = ?"), params.push(status);
 
   const [rows] = await pool.query(
-    `SELECT p.id, p.slug, p.title, p.excerpt, p.category, p.tags, p.status, p.author, p.noindex,
+    `SELECT p.id, p.slug, p.title, p.excerpt, p.category, p.tags, p.status, p.author, p.noindex, p.focus_keyword,
             p.cover_image_id IS NOT NULL AS has_cover,
             DATE_FORMAT(p.published_on, '%Y-%m-%d') AS date, p.updated_at, u.name AS updated_by_name
        FROM posts p
@@ -118,8 +129,9 @@ adminPostsRouter.get("/", async (req, res) => {
   );
   res.json({
     ok: true,
-    items: rows.map(({ has_cover, noindex, ...row }) => ({
+    items: rows.map(({ has_cover, noindex, focus_keyword, ...row }) => ({
       ...row,
+      focusKeyword: focus_keyword,
       tags: JSON.parse(row.tags),
       hasCover: Boolean(has_cover),
       noindex: Boolean(noindex),
@@ -139,6 +151,7 @@ adminPostsRouter.get("/:id", async (req, res) => {
 const COLUMNS = [
   "slug", "title", "excerpt", "category", "tags", "service", "accent", "author", "body", "status", "published_on",
   "cover_image_id", "cover_alt", "seo_title", "seo_description", "noindex",
+  "nofollow", "focus_keyword", "seo_keywords", "og_title", "og_description", "canonical_url", "faq",
 ];
 
 const values = (p) => [
@@ -158,6 +171,13 @@ const values = (p) => [
   p.seoTitle,
   p.seoDescription,
   p.noindex ? 1 : 0,
+  p.nofollow ? 1 : 0,
+  p.focusKeyword,
+  JSON.stringify(p.keywords),
+  p.ogTitle,
+  p.ogDescription,
+  p.canonicalUrl,
+  JSON.stringify(p.faq),
 ];
 
 adminPostsRouter.post("/", async (req, res) => {

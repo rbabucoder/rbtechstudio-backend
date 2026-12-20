@@ -46,6 +46,13 @@ changes within an hour.
 - Each post can have a cover image (`cover_image_id` → `media`), alt text, an SEO title,
   a meta description and a `noindex` flag. Empty SEO fields fall back to the title / summary;
   `noindex` posts stay readable but are hidden from Google and left out of the sitemap.
+- More SEO per post: a focus keyword (only for the dashboard's checklist), other keywords
+  (meta keywords, with the tags), social share title / description, a canonical URL (posts
+  first published elsewhere; also left out of the sitemap), `nofollow`, and an FAQ list
+  (shown under the article and sent to Google as FAQPage data). `seo_keywords` and `faq` hold
+  JSON text.
+- The website refreshes the blog right after a save: the backend calls it when
+  `REVALIDATE_SECRET` is set, and the dashboard also calls `/api/revalidate` with its login token.
 - Images are stored **in MySQL** (`media.data`), not on disk, because Hostinger replaces the app
   folder on every deploy. The dashboard shrinks them in the browser first (max 1600 px wide,
   JPEG, under 900 KB); the API accepts JPEG, PNG or WebP up to 1 MB and checks the file bytes.
