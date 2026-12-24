@@ -8,20 +8,20 @@
  * a slug that already exists is left untouched. An optional `cover` (a file in
  * seed/ with its width and height) becomes the post's cover image, once.
  */
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { postSchema } from "../validation/post.js";
 import { addLinksToBody } from "./internal-links.js";
+
+/** app_flags.name holds 64 characters: longer names (long slugs) are hashed. */
+const flagName = (name) => (name.length <= 64 ? name : `h:${createHash("sha1").update(name).digest("hex")}`);
 
 export async function addNewPosts(pool) {
   const posts = JSON.parse(await readFile(new URL("./seed/new-posts.json", import.meta.url), "utf8"));
   let changed = false;
 
-  for (const { linksFrom = {}, cover, ...raw } of posts) {
+  for (const { linksFrom = {}, cover, revision = 1, ...raw } of posts) {
     if (cover && (await addCover(pool, raw.slug, cover, raw.coverAlt ?? ""))) changed = true;
-
-    const flag = `post_added:${raw.slug}`;
-    const [[done]] = await pool.execute("SELECT 1 AS yes FROM app_flags WHERE name = ?", [flag]);
-    if (done) continue;
 
     const parsed = postSchema.safeParse(raw);
     if (!parsed.success) {
@@ -29,6 +29,14 @@ export async function addNewPosts(pool) {
       continue;
     }
     const p = parsed.data;
+    const revisionFlag = flagName(`post_revision:${p.slug}:${revision}`);
+
+    const flag = flagName(`post_added:${raw.slug}`);
+    const [[done]] = await pool.execute("SELECT 1 AS yes FROM app_flags WHERE name = ?", [flag]);
+    if (done) {
+      if (revision > 1 && (await applyRevision(pool, p, revision, revisionFlag))) changed = true;
+      continue;
+    }
 
     const [{ affectedRows }] = await pool.execute(
       `INSERT IGNORE INTO posts (slug, title, excerpt, category, tags, service, accent, author, body, status, published_on,
@@ -58,10 +66,36 @@ export async function addNewPosts(pool) {
     }
 
     await pool.execute("INSERT IGNORE INTO app_flags (name) VALUES (?)", [flag]);
+    // Added with this text already: nothing to revise later.
+    await pool.execute("INSERT IGNORE INTO app_flags (name) VALUES (?)", [revisionFlag]);
     // The post exists now: give it its cover on this same start.
     if (cover && (await addCover(pool, p.slug, cover, p.coverAlt))) changed = true;
   }
   return changed;
+}
+
+/**
+ * A post already added gets corrected text when its `revision` number goes up:
+ * title, summary, article, FAQ and search fields are replaced once per number
+ * (cover, status, date and author are kept). It overwrites edits made in the
+ * dashboard to those fields, so raise `revision` only for a fresh correction.
+ */
+async function applyRevision(pool, p, revision, revisionFlag) {
+  const [[done]] = await pool.execute("SELECT 1 AS yes FROM app_flags WHERE name = ?", [revisionFlag]);
+  if (done) return false;
+
+  const [{ affectedRows }] = await pool.execute(
+    `UPDATE posts SET title = ?, excerpt = ?, tags = ?, body = ?, seo_title = ?, seo_description = ?,
+                      focus_keyword = ?, seo_keywords = ?, og_title = ?, og_description = ?, faq = ?
+      WHERE slug = ?`,
+    [
+      p.title, p.excerpt, JSON.stringify(p.tags), JSON.stringify(p.body), p.seoTitle, p.seoDescription,
+      p.focusKeyword, JSON.stringify(p.keywords), p.ogTitle, p.ogDescription, JSON.stringify(p.faq), p.slug,
+    ],
+  );
+  await pool.execute("INSERT IGNORE INTO app_flags (name) VALUES (?)", [revisionFlag]);
+  if (affectedRows) console.log(`Updated blog post "${p.slug}" to revision ${revision}.`);
+  return affectedRows > 0;
 }
 
 const MIME = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" };
@@ -72,7 +106,7 @@ const MIME = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "i
  * exist yet or already has a cover chosen in the dashboard.
  */
 async function addCover(pool, slug, { file, width, height }, alt) {
-  const flag = `post_cover:${slug}`;
+  const flag = flagName(`post_cover:${slug}`);
   const [[done]] = await pool.execute("SELECT 1 AS yes FROM app_flags WHERE name = ?", [flag]);
   if (done) return false;
 
