@@ -8,6 +8,7 @@ import { config } from "../config.js";
 import { revalidateWebsite } from "../revalidate.js";
 import { deleteUnusedMedia } from "../routes/media.js";
 import { addInternalLinks } from "./internal-links.js";
+import { addNewPosts } from "./new-posts.js";
 import { pool } from "./pool.js";
 
 /**
@@ -65,6 +66,8 @@ async function seedStarterPosts() {
 export async function seed() {
   await ensureFirstAdmin();
   await seedStarterPosts();
-  if (await addInternalLinks(pool)) revalidateWebsite();
+  const linksChanged = await addInternalLinks(pool);
+  const postsChanged = await addNewPosts(pool);
+  if (linksChanged || postsChanged) revalidateWebsite();
   await deleteUnusedMedia();
 }
