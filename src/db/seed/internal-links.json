@@ -1,0 +1,65 @@
+{
+  "ai-overviews-are-stealing-your-clicks-2027-seo-fix-guide": {
+    "links": [
+      ["How much does a website cost in India?", "/blog/website-cost-in-india"],
+      ["Google Business Profile", "/blog/local-seo-for-small-businesses"],
+      ["Pages stay fast on mobile", "/blog/why-is-my-website-slow"],
+      ["WordPress or Next.js", "/blog/nextjs-vs-wordpress"],
+      ["classic SEO", "/services/seo-optimization"],
+      ["ask us for a free check", "/contact"]
+    ]
+  },
+  "website-cost-in-india": {
+    "links": [
+      ["Simple business website", "/services/web-development"],
+      ["E-commerce store", "/services/ecommerce"],
+      ["Custom web application or portal", "/services/custom-web-applications"],
+      ["templates are often slow", "/blog/why-is-my-website-slow"],
+      ["payment gateways", "/blog/checkout-mistakes-indian-online-stores"],
+      ["starting prices on the pricing page", "/pricing"],
+      ["send us your list", "/contact"]
+    ]
+  },
+  "nextjs-vs-wordpress": {
+    "links": [
+      ["can become slow and fragile", "/blog/why-is-my-website-slow"],
+      ["web apps with React", "/services/custom-web-applications"],
+      ["landing pages that run paid ads", "/pricing"],
+      ["Both can rank very well", "/services/seo-optimization"],
+      ["custom, lightweight WordPress theme", "/services/wordpress-development"]
+    ],
+    "append": "Not sure which fits your project? See [what a website costs in India](/blog/website-cost-in-india), or [tell us about your site](/contact) and we will recommend one in plain English."
+  },
+  "why-is-my-website-slow": {
+    "links": [
+      ["Vercel for Next.js sites", "/blog/nextjs-vs-wordpress"],
+      ["Core Web Vitals", "/services/seo-optimization"],
+      ["a rebuild on a lighter setup", "/services/web-development"],
+      ["Send us your website link", "/contact"]
+    ]
+  },
+  "local-seo-for-small-businesses": {
+    "links": [
+      ["Local SEO for small businesses", "/services/seo-optimization"],
+      ["LocalBusiness schema markup", "/blog/ai-overviews-are-stealing-your-clicks-2027-seo-fix-guide"],
+      ["fast and easy to use on a phone", "/blog/why-is-my-website-slow"]
+    ],
+    "append": "Want help with the setup? Our [SEO packages](/pricing) cover Google Business Profile, local pages and schema, or [send us your website](/contact) for a free local SEO check."
+  },
+  "checkout-mistakes-indian-online-stores": {
+    "links": [
+      ["Indian online stores", "/services/ecommerce"],
+      ["A gateway such as Razorpay", "/pricing"],
+      ["If it feels slow or fiddly", "/blog/why-is-my-website-slow"]
+    ],
+    "append": "Planning a new store or fixing an old one? See [what an online store costs in India](/blog/website-cost-in-india), how we work with [retail and e-commerce brands](/industries/retail-ecommerce), or [send us your store link](/contact) for a free checkout review."
+  },
+  "ai-chatbot-for-business": {
+    "links": [
+      ["Modern AI chatbots", "/services/ai-chatbot-development"],
+      ["explain your services clearly", "/blog/ai-overviews-are-stealing-your-clicks-2027-seo-fix-guide"],
+      ["a clearer FAQ page", "/services/web-development"],
+      ["tell us what your team spends time on", "/contact"]
+    ]
+  }
+}

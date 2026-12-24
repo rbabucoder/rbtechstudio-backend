@@ -5,7 +5,9 @@
 import { readFile } from "node:fs/promises";
 import { hashPassword } from "../auth/password.js";
 import { config } from "../config.js";
+import { revalidateWebsite } from "../revalidate.js";
 import { deleteUnusedMedia } from "../routes/media.js";
+import { addInternalLinks } from "./internal-links.js";
 import { pool } from "./pool.js";
 
 /**
@@ -63,5 +65,6 @@ async function seedStarterPosts() {
 export async function seed() {
   await ensureFirstAdmin();
   await seedStarterPosts();
+  if (await addInternalLinks(pool)) revalidateWebsite();
   await deleteUnusedMedia();
 }
